@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderlust - All Listings</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #f0f0f0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .listing {
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      img {
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .listing-info {
+        flex-grow: 1;
+      }
+      .listing-title {
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .listing-location {
+        color: gray;
+        font-size: 14px;
+      }
+      .listing-actions a, .listing-actions form button {
+        margin-right: 10px;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        color: white;
+        font-size: 14px;
+      }
+      .btn-view {
+        background-color: #007bff;
+      }
+      .btn-edit {
+        background-color: #ffc107;
+      }
+      .btn-delete {
+        background-color: #dc3545;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-create {
+        background-color: #28a745;
+        padding: 10px 16px;
+        color: white;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>All Listings</h1>
+        <a class="btn-create" href="/listings/new">Create New Listing</a>
+      </div>
+      <% for(let listing of allListings) { %>
+        <div class="listing">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>" />
+          <div class="listing-info">
+            <div class="listing-title"><%= listing.title %></div>
+            <div class="listing-location"><%= listing.location %>, <%= listing.country %></div>
+            <p><%= listing.description %></p>
+            <p><strong>&#8377;<%= listing.price.toLocaleString("en-IN") %></strong></p>
+            <div class="listing-actions">
+              <a class="btn-view" href="/listings/<%= listing._id %>">View</a>
+              <a class="btn-edit" href="/listings/<%= listing._id %>/edit">Edit</a>
+              <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" style="display:inline;">
+                <button class="btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </body>
+</html>
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WanderLust</title>
+  </head>
+  <body>
+    <h3>All Listings</h3>
+
+    <ul>
+      <% allListings.forEach(function(listing) { %>
+        <li><%= listing.title %></li>
+      <% }); %>
+    </ul>
+  </body>
+</html> -->
